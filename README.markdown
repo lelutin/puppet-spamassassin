@@ -13,7 +13,7 @@ This module installs, configures and manages spamassassin either as a service
    * [Beginning with spamassassin](#beginning-with-spamassassin)
 4. [Usage](#usage)
    * [Override the default score values](#override-the-default-score-values)
-   * [Whitelist or blacklist some addresses](#whitelist-or-blacklist-some-addresses)
+   * [Welcomelist or blocklist some addresses](#welcomelist-or-blocklist-some-addresses)
    * [SQL based options](#sql-based-options)
    * [Logging for SpamAssassin](#logging-for-spamassassin)
    * [Misc options](#misc-options)
@@ -87,15 +87,15 @@ class { 'spamassassin':
 }
 ```
 
-### Whitelist or blacklist some addresses
+### Welcomelist or blocklist some addresses
 
 ```puppet
 class { 'spamassassin':
-  whitelist_from      => ['*@abccorp.com', '*@abc.com'],
-  whitelist_from_rcvd => ['*@abccorp.com mail.abccorp.com'],
-  whitelist_to        => ['bob@gmail.com','sarah@yahoo.co.uk'],
-  blacklist_from      => ['*@msn.com','*@hotmail.com'],
-  blacklist_to        => ['frank@spammer.com', 'rita@example.com'],
+  welcomelist_from      => ['*@abccorp.com', '*@abc.com'],
+  welcomelist_from_rcvd => ['*@abccorp.com mail.abccorp.com'],
+  welcomelist_to        => ['bob@gmail.com','sarah@yahoo.co.uk'],
+  blocklist_from        => ['*@msn.com','*@hotmail.com'],
+  blocklist_to          => ['frank@spammer.com', 'rita@example.com'],
 }
 ```
 

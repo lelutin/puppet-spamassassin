@@ -53,6 +53,7 @@ class spamassassin::config {
   }
 
   $local_cf_context = {
+    version_major                      => $spamassassin::version_major,
     required_score                     => $spamassassin::required_score,
     score_tests                        => $spamassassin::score_tests,
     rewrite_header_subject             => $spamassassin::rewrite_header_subject,
@@ -75,9 +76,14 @@ class spamassassin::config {
     uridnsbl                           => $spamassassin::uridnsbl,
     urirhsbl                           => $spamassassin::urirhsbl,
     urirhssub                          => $spamassassin::urirhssub,
+    welcomelist_from                   => $spamassassin::welcomelist_from,
+    welcomelist_from_rcvd              => $spamassassin::welcomelist_from_rcvd,
+    welcomelist_to                     => $spamassassin::welcomelist_to,
     whitelist_from                     => $spamassassin::whitelist_from,
     whitelist_from_rcvd                => $spamassassin::whitelist_from_rcvd,
     whitelist_to                       => $spamassassin::whitelist_to,
+    blocklist_from                     => $spamassassin::blocklist_from,
+    blocklist_to                       => $spamassassin::blocklist_to,
     blacklist_from                     => $spamassassin::blacklist_from,
     blacklist_to                       => $spamassassin::blacklist_to,
     bayes_enabled                      => $spamassassin::bayes_enabled,
@@ -149,10 +155,11 @@ class spamassassin::config {
 
   file { "${spamassassin::configdir}/init.pre":
     ensure => file,
-    source => 'puppet:///modules/spamassassin/init.pre',
+    content => epp('spamassassin/init.pre.epp',$local_cf_context),
   }
 
   $v310_context = {
+    version_major   => $spamassassin::version_major,
     dcc_enabled     => $spamassassin::dcc_enabled,
     pyzor_enabled   => $spamassassin::pyzor_enabled,
     razor_enabled   => $spamassassin::razor_enabled,

@@ -8,6 +8,11 @@
 # @see https://spamassassin.apache.org/full/4.0.x/doc/
 #
 #
+# @param version_major
+#   Specifies the major version of SpamAssassin that's being configured.
+#   This affects whether the Hashcash plugin is enabled (only on
+#   SpamAssassin 3 and earlier), and the name of the WelcomeListSubject
+#   plugin (called WhiteListSubject on SpamAssassin 3 and earlier).
 # @param sa_update
 #   Enable the sa-update cron job.
 # @param run_execs_as_user
@@ -91,23 +96,24 @@
 #   Assign scores (the number of points for a hit) to a given test. Scores can
 #   be positive or negative real numbers or integers.
 #
-# @param whitelist_from
-#   Used to whitelist sender addresses which send mail that is often tagged
-#   (incorrectly) as spam. This would be written to the global `local.cf` file
-# @param whitelist_from_rcvd
-#   Used to whitelist the combination of a sender address and rDNS name/IP. This
-#   would be written to the global `local.cf` file
-# @param whitelist_to
+# @param welcomelist_from
+#   Used to welcomelist (whitelist) sender addresses which send mail that is
+#   often tagged (incorrectly) as spam. This would be written to the global
+#   `local.cf` file.
+# @param welcomelist_from_rcvd
+#   Used to welcomelist (whitelist) the combination of a sender address and
+#   rDNS name/IP. This would be written to the global `local.cf` file.
+# @param welcomelist_to
 #   If the given address appears as a recipient in the message headers
 #   (Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
-#   whitelisted.
-# @param blacklist_from
-#   Used to specify addresses which send mail that is often tagged (incorrectly)
-#   as non-spam, but which the user doesn't want.
-# @param blacklist_to
+#   welcomelisted (whitelisted).
+# @param blocklist_from
+#   Used to specify a blocklist (blacklist) of addresses which send mail that is
+#   often tagged (incorrectly) as non-spam, but which the user doesn't want.
+# @param blocklist_to
 #   If the given address appears as a recipient in the message headers
 #   (Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
-#   blacklisted.
+#   blocklisted (blacklisted).
 #
 # @param rewrite_header_subject
 #   By default, suspected spam messages will not have the Subject, From or To
@@ -401,6 +407,7 @@
 #       - hashcash_accept *@example.net
 #
 class spamassassin (
+  Integer          $version_major     = 3,
   Boolean          $sa_update         = false,
   Optional[String] $run_execs_as_user = undef,
   String           $package_name      = 'spamd',
@@ -427,7 +434,14 @@ class spamassassin (
   # Scoring options, see Mail::SpamAssassin::Conf(3)
   Numeric              $required_score     = 5,
   Hash                 $score_tests        = {},
-  # Whitelist and blacklist options, see Mail::SpamAssassin::Conf(3)
+  # Welcomelist and blocklist options, see Mail::SpamAssassin::Conf(3)
+  ## SpamAssassin 4 and later:
+  Array $welcomelist_from      = [],
+  Array $welcomelist_from_rcvd = [],
+  Array $welcomelist_to        = [],
+  Array $blocklist_from        = [],
+  Array $blocklist_to          = [],
+  ## SpamAssassin 3 and earlier:
   Array $whitelist_from      = [],
   Array $whitelist_from_rcvd = [],
   Array $whitelist_to        = [],

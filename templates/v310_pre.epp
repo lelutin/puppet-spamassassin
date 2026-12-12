@@ -85,9 +85,13 @@ loadplugin Mail::SpamAssassin::Plugin::TextCat
 #
 #loadplugin Mail::SpamAssassin::Plugin::AccessDB
 
-# WhitelistSubject - Whitelist/Blacklist certain subject regular expressions
+# WelcomelistSubject - Welcomelist/Blocklist certain subject regular expressions
 #
+<% if $version_major <= 3 { -%>
 loadplugin Mail::SpamAssassin::Plugin::WhiteListSubject
+<% } else { -%>
+loadplugin Mail::SpamAssassin::Plugin::WelcomeListSubject
+<% } -%>
 
 ###########################################################################
 # experimental plugins

@@ -69,6 +69,21 @@ urirhsbl <%= $rule %> <%= $val[0] %> <%= $val[1] %>
 <% $urirhssub.each |$rule,$val| { -%>
 urirhssub <%= $rule %> <%= $val[0] %> <%= $val[1] %> <%= $val[2] %>
 <% } -%>
+<% $welcomelist_from.each |$val| { -%>
+welcomelist_from      <%= $val %>
+<% } -%>
+<% $welcomelist_from_rcvd.each |$val| { -%>
+welcomelist_from_rcvd <%= $val %>
+<% } -%>
+<% $welcomelist_to.each |$val| { -%>
+welcomelist_to        <%= $val %>
+<% } -%>
+<% $blocklist_from.each |$val| { -%>
+blocklist_from        <%= $val %>
+<% } -%>
+<% $blocklist_to.each |$val| { -%>
+blocklist_to          <%= $val %>
+<% } -%>
 <% $whitelist_from.each |$val| { -%>
 whitelist_from      <%= $val %>
 <% } -%>
