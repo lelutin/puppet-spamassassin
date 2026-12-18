@@ -115,6 +115,22 @@
 #   (Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
 #   blocklisted (blacklisted).
 #
+# @param whitelist_from
+#   This parameter was replaced with `welcomelist_from` in SpamAssassin 4.
+#   See the documentation for that option.
+# @param whitelist_from_rcvd
+#   This parameter was replaced with `whitelist_from_rcvd` in SpamAssassin 4.
+#   See the documentation for that option.
+# @param whitelist_to
+#   This parameter was replaced with `welcomelist_to` in SpamAssassin 4.
+#   See the documentation for that option.
+# @param blacklist_from
+#   This parameter was replaced with `blocklist_from` in SpamAssassin 4.
+#   See the documentation for that option.
+# @param blacklist_to
+#   This parameter was replaced with `blocklist_to` in SpamAssassin 4.
+#   See the documentation for that option.
+#
 # @param rewrite_header_subject
 #   By default, suspected spam messages will not have the Subject, From or To
 #   lines tagged to indicate spam. By setting this option, the header will be

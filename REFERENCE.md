@@ -60,6 +60,11 @@ The following parameters are available in the `spamassassin` class:
 * [`welcomelist_to`](#-spamassassin--welcomelist_to)
 * [`blocklist_from`](#-spamassassin--blocklist_from)
 * [`blocklist_to`](#-spamassassin--blocklist_to)
+* [`whitelist_from`](#-spamassassin--whitelist_from)
+* [`whitelist_from_rcvd`](#-spamassassin--whitelist_from_rcvd)
+* [`whitelist_to`](#-spamassassin--whitelist_to)
+* [`blacklist_from`](#-spamassassin--blacklist_from)
+* [`blacklist_to`](#-spamassassin--blacklist_to)
 * [`rewrite_header_subject`](#-spamassassin--rewrite_header_subject)
 * [`rewrite_header_from`](#-spamassassin--rewrite_header_from)
 * [`rewrite_header_to`](#-spamassassin--rewrite_header_to)
@@ -427,6 +432,51 @@ Data type: `Array`
 If the given address appears as a recipient in the message headers
 (Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
 blocklisted (blacklisted).
+
+Default value: `[]`
+
+##### <a name="-spamassassin--whitelist_from"></a>`whitelist_from`
+
+Data type: `Array`
+
+This parameter was replaced with `welcomelist_from` in SpamAssassin 4.
+See the documentation for that option.
+
+Default value: `[]`
+
+##### <a name="-spamassassin--whitelist_from_rcvd"></a>`whitelist_from_rcvd`
+
+Data type: `Array`
+
+This parameter was replaced with `whitelist_from_rcvd` in SpamAssassin 4.
+See the documentation for that option.
+
+Default value: `[]`
+
+##### <a name="-spamassassin--whitelist_to"></a>`whitelist_to`
+
+Data type: `Array`
+
+This parameter was replaced with `welcomelist_to` in SpamAssassin 4.
+See the documentation for that option.
+
+Default value: `[]`
+
+##### <a name="-spamassassin--blacklist_from"></a>`blacklist_from`
+
+Data type: `Array`
+
+This parameter was replaced with `blocklist_from` in SpamAssassin 4.
+See the documentation for that option.
+
+Default value: `[]`
+
+##### <a name="-spamassassin--blacklist_to"></a>`blacklist_to`
+
+Data type: `Array`
+
+This parameter was replaced with `blocklist_to` in SpamAssassin 4.
+See the documentation for that option.
 
 Default value: `[]`
 
@@ -1221,4 +1271,3 @@ e.g:
     - hashcash_accept *@example.net
 
 Default value: `[]`
-
