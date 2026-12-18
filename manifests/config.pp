@@ -154,7 +154,7 @@ class spamassassin::config {
   }
 
   file { "${spamassassin::configdir}/init.pre":
-    ensure => file,
+    ensure  => file,
     content => epp('spamassassin/init.pre.epp',$local_cf_context),
   }
 
