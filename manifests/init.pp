@@ -579,6 +579,22 @@ class spamassassin (
     fail('Both options $pyzor_max and $pyzor_count_min cannot be used simultaneously. See documentation for both options.')
   }
 
+  if !empty($whitelist_from) {
+    deprecation('spamassassin::whitelist_from', 'This parameter is deprecated.  Please use `spamassassin::welcomelist_from`.')
+  }
+  if !empty($whitelist_from_rcvd) {
+    deprecation('spamassassin::whitelist_from_rcvd', 'This parameter is deprecated.  Please use `spamassassin::welcomelist_from_rcvd`.')
+  }
+  if !empty($whitelist_to) {
+    deprecation('spamassassin::whitelist_to', 'This parameter is deprecated.  Please use `spamassassin::welcomelist_to`.')
+  }
+  if !empty($blacklist_from) {
+    deprecation('spamassassin::blacklist_from', 'This parameter is deprecated.  Please use `spamassassin::blocklist_from`.')
+  }
+  if !empty($blacklist_to) {
+    deprecation('spamassassin::blacklist_to', 'This parameter is deprecated.  Please use `spamassassin::blocklist_to`.')
+  }
+
   contain spamassassin::install
   contain spamassassin::config
   contain spamassassin::service
