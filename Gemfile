@@ -46,7 +46,7 @@ if puppet_version == '~> 9.0' or ENV['PUPPET_GEM_VERSION'].nil?
   gem 'voxpupuli-test', '~> 15.0.0', require: false
 else
   # version 15 does not work on older versions of ruby
-  gem 'voxpupuli-test', '~> 14.0.0', require: false
+  gem 'voxpupuli-test', '~> 15.0.0', require: false
 end
 
 gems = {}
