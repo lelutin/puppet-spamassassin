@@ -8,6 +8,11 @@
 # @see https://spamassassin.apache.org/full/4.0.x/doc/
 #
 #
+# @param version_major
+#   Specifies the major version of SpamAssassin that's being configured.
+#   This affects whether the Hashcash plugin is enabled (only on
+#   SpamAssassin 3 and earlier), and the name of the WelcomeListSubject
+#   plugin (called WhiteListSubject on SpamAssassin 3 and earlier).
 # @param sa_update
 #   Enable the sa-update cron job.
 # @param run_execs_as_user
@@ -91,23 +96,40 @@
 #   Assign scores (the number of points for a hit) to a given test. Scores can
 #   be positive or negative real numbers or integers.
 #
+# @param welcomelist_from
+#   Used to welcomelist (whitelist) sender addresses which send mail that is
+#   often tagged (incorrectly) as spam. This would be written to the global
+#   `local.cf` file.
+# @param welcomelist_from_rcvd
+#   Used to welcomelist (whitelist) the combination of a sender address and
+#   rDNS name/IP. This would be written to the global `local.cf` file.
+# @param welcomelist_to
+#   If the given address appears as a recipient in the message headers
+#   (Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
+#   welcomelisted (whitelisted).
+# @param blocklist_from
+#   Used to specify a blocklist (blacklist) of addresses which send mail that is
+#   often tagged (incorrectly) as non-spam, but which the user doesn't want.
+# @param blocklist_to
+#   If the given address appears as a recipient in the message headers
+#   (Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
+#   blocklisted (blacklisted).
+#
 # @param whitelist_from
-#   Used to whitelist sender addresses which send mail that is often tagged
-#   (incorrectly) as spam. This would be written to the global `local.cf` file
+#   This parameter was replaced with `welcomelist_from` in SpamAssassin 4.
+#   See the documentation for that option.
 # @param whitelist_from_rcvd
-#   Used to whitelist the combination of a sender address and rDNS name/IP. This
-#   would be written to the global `local.cf` file
+#   This parameter was replaced with `whitelist_from_rcvd` in SpamAssassin 4.
+#   See the documentation for that option.
 # @param whitelist_to
-#   If the given address appears as a recipient in the message headers
-#   (Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
-#   whitelisted.
+#   This parameter was replaced with `welcomelist_to` in SpamAssassin 4.
+#   See the documentation for that option.
 # @param blacklist_from
-#   Used to specify addresses which send mail that is often tagged (incorrectly)
-#   as non-spam, but which the user doesn't want.
+#   This parameter was replaced with `blocklist_from` in SpamAssassin 4.
+#   See the documentation for that option.
 # @param blacklist_to
-#   If the given address appears as a recipient in the message headers
-#   (Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
-#   blacklisted.
+#   This parameter was replaced with `blocklist_to` in SpamAssassin 4.
+#   See the documentation for that option.
 #
 # @param rewrite_header_subject
 #   By default, suspected spam messages will not have the Subject, From or To
@@ -401,6 +423,7 @@
 #       - hashcash_accept *@example.net
 #
 class spamassassin (
+  Integer          $version_major     = 3,
   Boolean          $sa_update         = false,
   Optional[String] $run_execs_as_user = undef,
   String           $package_name      = 'spamd',
@@ -427,7 +450,14 @@ class spamassassin (
   # Scoring options, see Mail::SpamAssassin::Conf(3)
   Numeric              $required_score     = 5,
   Hash                 $score_tests        = {},
-  # Whitelist and blacklist options, see Mail::SpamAssassin::Conf(3)
+  # Welcomelist and blocklist options, see Mail::SpamAssassin::Conf(3)
+  ## SpamAssassin 4 and later:
+  Array $welcomelist_from      = [],
+  Array $welcomelist_from_rcvd = [],
+  Array $welcomelist_to        = [],
+  Array $blocklist_from        = [],
+  Array $blocklist_to          = [],
+  ## SpamAssassin 3 and earlier:
   Array $whitelist_from      = [],
   Array $whitelist_from_rcvd = [],
   Array $whitelist_to        = [],
@@ -547,6 +577,22 @@ class spamassassin (
 
   if $pyzor_max =~ Integer and $pyzor_count_min =~ Integer {
     fail('Both options $pyzor_max and $pyzor_count_min cannot be used simultaneously. See documentation for both options.')
+  }
+
+  if !empty($whitelist_from) {
+    deprecation('spamassassin::whitelist_from', 'This parameter is deprecated.  Please use `spamassassin::welcomelist_from`.')
+  }
+  if !empty($whitelist_from_rcvd) {
+    deprecation('spamassassin::whitelist_from_rcvd', 'This parameter is deprecated.  Please use `spamassassin::welcomelist_from_rcvd`.')
+  }
+  if !empty($whitelist_to) {
+    deprecation('spamassassin::whitelist_to', 'This parameter is deprecated.  Please use `spamassassin::welcomelist_to`.')
+  }
+  if !empty($blacklist_from) {
+    deprecation('spamassassin::blacklist_from', 'This parameter is deprecated.  Please use `spamassassin::blocklist_from`.')
+  }
+  if !empty($blacklist_to) {
+    deprecation('spamassassin::blacklist_to', 'This parameter is deprecated.  Please use `spamassassin::blocklist_to`.')
   }
 
   contain spamassassin::install

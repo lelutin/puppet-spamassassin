@@ -30,6 +30,7 @@ For examples, see tests folder.
 
 The following parameters are available in the `spamassassin` class:
 
+* [`version_major`](#-spamassassin--version_major)
 * [`sa_update`](#-spamassassin--sa_update)
 * [`run_execs_as_user`](#-spamassassin--run_execs_as_user)
 * [`package_name`](#-spamassassin--package_name)
@@ -54,6 +55,11 @@ The following parameters are available in the `spamassassin` class:
 * [`manage_sa_update_file`](#-spamassassin--manage_sa_update_file)
 * [`required_score`](#-spamassassin--required_score)
 * [`score_tests`](#-spamassassin--score_tests)
+* [`welcomelist_from`](#-spamassassin--welcomelist_from)
+* [`welcomelist_from_rcvd`](#-spamassassin--welcomelist_from_rcvd)
+* [`welcomelist_to`](#-spamassassin--welcomelist_to)
+* [`blocklist_from`](#-spamassassin--blocklist_from)
+* [`blocklist_to`](#-spamassassin--blocklist_to)
 * [`whitelist_from`](#-spamassassin--whitelist_from)
 * [`whitelist_from_rcvd`](#-spamassassin--whitelist_from_rcvd)
 * [`whitelist_to`](#-spamassassin--whitelist_to)
@@ -145,6 +151,17 @@ The following parameters are available in the `spamassassin` class:
 * [`rules2xsbody_enabled`](#-spamassassin--rules2xsbody_enabled)
 * [`custom_rules`](#-spamassassin--custom_rules)
 * [`custom_config`](#-spamassassin--custom_config)
+
+##### <a name="-spamassassin--version_major"></a>`version_major`
+
+Data type: `Integer`
+
+Specifies the major version of SpamAssassin that's being configured.
+This affects whether the Hashcash plugin is enabled (only on
+SpamAssassin 3 and earlier), and the name of the WelcomeListSubject
+plugin (called WhiteListSubject on SpamAssassin 3 and earlier).
+
+Default value: `3`
 
 ##### <a name="-spamassassin--sa_update"></a>`sa_update`
 
@@ -370,12 +387,60 @@ be positive or negative real numbers or integers.
 
 Default value: `{}`
 
+##### <a name="-spamassassin--welcomelist_from"></a>`welcomelist_from`
+
+Data type: `Array`
+
+Used to welcomelist (whitelist) sender addresses which send mail that is
+often tagged (incorrectly) as spam. This would be written to the global
+`local.cf` file.
+
+Default value: `[]`
+
+##### <a name="-spamassassin--welcomelist_from_rcvd"></a>`welcomelist_from_rcvd`
+
+Data type: `Array`
+
+Used to welcomelist (whitelist) the combination of a sender address and
+rDNS name/IP. This would be written to the global `local.cf` file.
+
+Default value: `[]`
+
+##### <a name="-spamassassin--welcomelist_to"></a>`welcomelist_to`
+
+Data type: `Array`
+
+If the given address appears as a recipient in the message headers
+(Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
+welcomelisted (whitelisted).
+
+Default value: `[]`
+
+##### <a name="-spamassassin--blocklist_from"></a>`blocklist_from`
+
+Data type: `Array`
+
+Used to specify a blocklist (blacklist) of addresses which send mail that is
+often tagged (incorrectly) as non-spam, but which the user doesn't want.
+
+Default value: `[]`
+
+##### <a name="-spamassassin--blocklist_to"></a>`blocklist_to`
+
+Data type: `Array`
+
+If the given address appears as a recipient in the message headers
+(Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
+blocklisted (blacklisted).
+
+Default value: `[]`
+
 ##### <a name="-spamassassin--whitelist_from"></a>`whitelist_from`
 
 Data type: `Array`
 
-Used to whitelist sender addresses which send mail that is often tagged
-(incorrectly) as spam. This would be written to the global `local.cf` file
+This parameter was replaced with `welcomelist_from` in SpamAssassin 4.
+See the documentation for that option.
 
 Default value: `[]`
 
@@ -383,8 +448,8 @@ Default value: `[]`
 
 Data type: `Array`
 
-Used to whitelist the combination of a sender address and rDNS name/IP. This
-would be written to the global `local.cf` file
+This parameter was replaced with `whitelist_from_rcvd` in SpamAssassin 4.
+See the documentation for that option.
 
 Default value: `[]`
 
@@ -392,9 +457,8 @@ Default value: `[]`
 
 Data type: `Array`
 
-If the given address appears as a recipient in the message headers
-(Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
-whitelisted.
+This parameter was replaced with `welcomelist_to` in SpamAssassin 4.
+See the documentation for that option.
 
 Default value: `[]`
 
@@ -402,8 +466,8 @@ Default value: `[]`
 
 Data type: `Array`
 
-Used to specify addresses which send mail that is often tagged (incorrectly)
-as non-spam, but which the user doesn't want.
+This parameter was replaced with `blocklist_from` in SpamAssassin 4.
+See the documentation for that option.
 
 Default value: `[]`
 
@@ -411,9 +475,8 @@ Default value: `[]`
 
 Data type: `Array`
 
-If the given address appears as a recipient in the message headers
-(Resent-To, To, Cc, obvious envelope recipient, etc.) the mail will be
-blacklisted.
+This parameter was replaced with `blocklist_to` in SpamAssassin 4.
+See the documentation for that option.
 
 Default value: `[]`
 
@@ -1208,4 +1271,3 @@ e.g:
     - hashcash_accept *@example.net
 
 Default value: `[]`
-
