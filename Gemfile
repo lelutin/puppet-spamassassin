@@ -46,7 +46,7 @@ gem 'voxpupuli-test', '~> 14.0.0', require: false
 
 gems = {}
 
-gems['puppet'] = location_for(puppet_version)
+gems['openvox'] = location_for(puppet_version)
 
 # If facter or hiera versions have been specified via the environment
 # variables

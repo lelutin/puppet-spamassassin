@@ -38,7 +38,7 @@ jobs:
     env:
       BUNDLE_WITHOUT: development:release
       PUPPET_GEM_VERSION: "${{ matrix.puppet }}.0"
-    name: Puppet ${{ matrix.puppet }} (Ruby ${{ matrix.ruby }})
+    name: Openvox ${{ matrix.puppet }} (Ruby ${{ matrix.ruby }})
     steps:
       - uses: actions/checkout@v7
       - name: Setup ruby

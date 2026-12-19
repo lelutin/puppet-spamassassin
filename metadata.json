@@ -32,8 +32,8 @@
   ],
   "requirements": [
     {
-      "name": "puppet",
-      "version_requirement": ">= 7.0 < 9.0"
+      "name": "openvox",
+      "version_requirement": ">= 7.0 < 10.0"
     }
   ],
   "description": "Install and configure the Spamassassin spam filtering daemon.",
